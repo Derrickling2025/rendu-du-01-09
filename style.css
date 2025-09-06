@@ -1,0 +1,664 @@
+:root {
+  --primary: #0077ff;
+  --secondary: #00c2a8;
+  --dark: #13ddcc;
+  --light: #f9f9f9;
+  --gray: #777;
+  --transition: all 0.3s ease-in-out;
+  --radius: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  padding: auto;
+  font-family: "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  background: var(--light);
+  color: var(--dark);
+}
+
+
+header {
+  background: var(--dark);
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+nav {
+  margin-top: 10px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 10px;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+nav a:hover {
+  background: var(--secondary);
+}
+
+h2 {
+    color: #fcbb42;
+
+}
+  footer {
+  background: var(--dark);
+  color: #eee;            
+  text-align: center;       
+  padding: 100px;          
+  font-size: 14px;          
+  font-family: Arial, sans-serif;
+  margin-top: 100px;         
+}
+
+footer p {
+  margin: 0;               
+  letter-spacing: 1px;   
+}
+
+
+.hero {
+  height: 80vh;
+  background: url('img/hero.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  z-index: 1;
+  animation: fadeInDown 1s ease;
+  
+  
+}
+
+.hero p {
+  margin-top: 15px;
+  font-size: 1.2rem;
+  z-index: 1;
+  animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+.carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px auto;
+  max-width: 1000px;
+  position: relative;
+}
+
+.carousel-images {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto; 
+  max-width: 800px;
+  border: 2px solid rgb(255, 255, 255); 
+}
+
+.carousel-images img {
+  width: 200px;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.carousel-images img:hover {
+  transform: scale(1.05);
+}
+
+
+
+.carousel img.active {
+  display: block;
+}
+
+
+.carousel-controls {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.carousel-controls button {
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.carousel-controls button:hover {
+  background: var(--primary);
+}
+
+.reviews {
+  background: #fff;
+  padding: 40px;
+  margin: 50px auto;
+  border-radius: var(--radius);
+  max-width: 800px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.review {
+  border-bottom: 1px solid #eee;
+  padding: 15px 0;
+  animation: fadeInUp 0.5s ease;
+}
+
+.review:last-child {
+  border-bottom: none;
+}
+
+.review strong {
+  color: var(--primary);
+}
+
+.review button {
+  background: none;
+  border: none;
+  color: var(--gray);
+  cursor: pointer;
+  float: right;
+  transition: var(--transition);
+}
+
+.review button:hover {
+  color: red;
+}
+
+
+#reviews-section {
+  max-width: 800px;       
+  margin: 50px auto;      
+  padding: 40px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+#reviews-section h2 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #0077ff;
+}
+
+/* Formulaire */
+#review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+#review-form input,
+#review-form select,
+#review-form textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  width: 100%;
+  transition: 0.3s;
+}
+
+#review-form input:focus,
+#review-form select:focus,
+#review-form textarea:focus {
+  border-color: #0077ff;
+  outline: none;
+}
+
+#review-form button {
+  padding: 12px;
+  background: #0077ff;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#review-form button:hover {
+  background: #005fcc;
+  transform: scale(1.02);
+}
+
+/* Liste des avis */
+#reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Chaque avis */
+.review {
+  background: #f9f9f9;
+  border-left: 5px solid #0077ff;
+  padding: 15px 20px;
+  border-radius: 8px;
+  text-align: left;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.review:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.review strong {
+  color: #0077ff;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.review .rating {
+  color: #ffb400; 
+  margin-bottom: 8px;
+}
+
+/* Bouton supprimer avis */
+.review button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #ff4d4d;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.review button:hover {
+  color: red;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #reviews-section {
+    padding: 30px 20px;
+  }
+  #review-form input,
+  #review-form select,
+  #review-form textarea {
+    font-size: 0.95rem;
+  }
+}
+
+#price-section {
+  max-width: 700px;  
+  margin: 50px auto;    
+  padding: 40px;
+  background: var(--dark);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+#price-section h2 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #0077ff;
+}
+
+#price-section label {
+  display: block;
+  margin: 15px 0;
+  font-weight: 500;
+  text-align: left;
+}
+
+#price-section select,
+#price-section input[type="checkbox"] {
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 100%;
+  max-width: 300px;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+#price-section select:focus,
+#price-section input[type="checkbox"]:focus {
+  border-color: #0077ff;
+  outline: none;
+}
+
+#price-section h3 {
+  margin-top: 30px;
+  font-size: 1.8rem;
+  color: #00c2a8;
+}
+
+/* Style checkbox labels */
+#price-section input[type="checkbox"] {
+  width: auto;
+  margin-right: 10px;
+}
+
+#price-section label input[type="checkbox"] {
+  vertical-align: middle;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #price-section {
+    padding: 30px 20px;
+  }
+  #price-section select {
+    max-width: 100%;
+  }
+}
+
+
+#faq-section {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 40px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+#faq-section input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.faq-item {
+  margin-bottom: 15px;
+}
+
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  background: #0077ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s;
+}
+
+.faq-question:hover {
+  background: #005fcc;
+}
+
+.faq-answer {
+  background: #f2f2f2;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+  padding: 0 12px;
+  margin-top: 5px;
+}
+
+
+
+#contact-section {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 40px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+#contact-section h2 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #0077ff;
+}
+
+/* Formulaire */
+#contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#contact-form label {
+  text-align: left;
+  font-weight: 500;
+}
+
+#contact-form input,
+#contact-form textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  width: 100%;
+  transition: 0.3s;
+}
+
+#contact-form input:focus,
+#contact-form textarea:focus {
+  border-color: #0077ff;
+  outline: none;
+}
+
+#contact-form button {
+  padding: 12px;
+  background: #0077ff;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#contact-form button:hover {
+  background: #005fcc;
+  transform: scale(1.02);
+}
+
+/* MODALE */
+#modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+  z-index: 1000;
+  text-align: center;
+  font-size: 1.1rem;
+  display: none; 
+}
+
+#modal.show {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+/* Animation fadeIn */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translate(-50%, -60%);}
+  to {opacity: 1; transform: translate(-50%, -50%);}
+}
+
+/* Overlay optionnel */
+#modal::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.3);
+  z-index: -1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #contact-section {
+    padding: 30px 20px;
+  }
+}
+/* =========================
+   MINI CHAT
+========================= */
+#chat-section {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  font-family: "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+}
+
+#chat-section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #0077ff;
+}
+
+/* Boîte de chat */
+#chat-box {
+  background: #f2f2f2;
+  border-radius: 10px;
+  height: 300px;
+  overflow-y: auto;
+  padding: 15px;
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+/* Message */
+.chat-message {
+  background: #0077ff;
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 15px;
+  max-width: 80%;
+  word-wrap: break-word;
+  align-self: flex-start;
+  transition: transform 0.2s;
+}
+
+.chat-message.user {
+  background: #00c2a8;
+  align-self: flex-end;
+}
+
+.chat-message:hover {
+  transform: scale(1.02);
+}
+
+/* Input et bouton */
+#chat-input {
+  width: 70%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  margin-right: 5px;
+  transition: 0.3s;
+}
+
+#chat-input:focus {
+  border-color: #0077ff;
+  outline: none;
+}
+
+#chat-send {
+  padding: 10px 15px;
+  background: #0077ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+#chat-send:hover {
+  background: #005fcc;
+  transform: scale(1.05);
+}
+
+
+@media (max-width: 768px) {
+  #chat-section {
+    padding: 20px 15px;
+  }
+  #chat-input {
+    width: 65%;
+  }
+}

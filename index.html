@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agence marketing produit technique DERLING</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Agence marketing produit technique DERLING</h1>
+<p>Lancement exclusif de notre nouveau produit tech 🚀</p>
+</header>
+
+
+
+<!-- Carrousel -->
+<section id="carousel-section">
+<h2>GALERIE DES PRODUITS</h2>
+<div class="carousel">
+<button class="prev">◀</button>
+<div class="carousel-images">
+
+<img src="assets/img1.jpg" alt="Produit 1">
+<img src="assets/img2.jpg" alt="Produit 2">
+<img src="assets/img3.jpg" alt="Produit 3">
+<img src="assets/img4.jpg" alt="Produit 4">
+<img src="assets/img5.jpg" alt="Produit 5">
+<img src="assets/img6.jpg" alt="Produit 6">
+<img src="assets/img7.jpg" alt="Produit 7">
+<img src="assets/img8.jpg" alt="Produit 8">
+<img src="assets/img9.jpg" alt="Produit 9">
+</div>
+<button class="next">▶</button>
+</div>
+</section>
+
+
+<!-- Avis clients -->
+<section id="reviews-section">
+<h2>Avis Clients</h2>
+<form id="review-form">
+<input type="text" id="review-author" placeholder="Votre nom" required>
+<select id="review-rating">
+<option value="5">⭐⭐⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="2">⭐⭐</option>
+<option value="1">⭐</option>
+</select>
+<textarea id="review-text" placeholder="Votre avis" required></textarea>
+<button type="submit">Ajouter</button>
+</form>
+<div id="reviews-list"></div>
+</section>
+
+
+
+
+<section id="price-section">
+<h2>Simulateur de prix</h2>
+<label>Couleur :
+<select id="color">
+<option value="0">Noir</option>
+<option value="20">Blanc (+20€)</option>
+<option value="30">Rouge (+30€)</option>
+</select>
+</label>
+
+
+<label>Capacité :
+<select id="capacity">
+<option value="0">64 Go</option>
+<option value="50">128 Go (+50€)</option>
+<option value="100">256 Go (+100€)</option>
+</select>
+</label>
+
+
+<label><input type="checkbox" id="garantie" value="50"> Garantie étendue (+50€)</label>
+<label><input type="checkbox" id="accessoires" value="40"> Accessoires (+40€)</label>
+
+
+<h3>Total : <span id="total-price">300</span> €</h3>
+</section>
+
+
+<!-- FAQ -->
+<section id="faq-section">
+  <h2>FAQ</h2>
+  <input type="text" id="faq-search" placeholder="Rechercher une question...">
+  <div id="faq-list"></div>
+</section>
+
+<!-- Contact -->
+<section id="contact-section">
+<h2>Contactez-nous</h2>
+<form id="contact-form">
+<label for="name">Nom</label>
+<input type="text" id="name" required>
+<label for="email">Email</label>
+<input type="email" id="email" required>
+<label for="message">Message</label>
+<textarea id="message" required></textarea>
+<button type="submit">Envoyer</button>
+</form>
+<div id="modal" class="hidden"></div>
+</section>
+
+
+<!-- Mini Chat -->
+<section id="chat-section">
+<h2>Chat</h2>
+<div id="chat-box"></div>
+<input type="text" id="chat-input" placeholder="Écrivez votre message...">
+<button id="chat-send">Envoyer</button>
+</section>
+
+
+<footer>
+    <p>@2025 Agence marketing produit technique DERLING. Tous droit reservés</p>
+
+    </footer>
+
+<script src="js/reviews.js"></script>
+<script src="js/price.js"></script>
+<script src="js/faq.js"></script>
+<script src="js/contact.js"></script>
+<script src="js/carousel.js"></script>
+<script src="js/chat.js"></script> 
+</body>
+</html>
